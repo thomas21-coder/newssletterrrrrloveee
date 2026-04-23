@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Only You Can Read This 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Latar belakang gradient animasi -->
+    <div class="bg-gradient"></div>
+
+    <!-- Lingkaran glow melayang -->
+    <div class="glow-circle gc-1"></div>
+    <div class="glow-circle gc-2"></div>
+    <div class="glow-circle gc-3"></div>
+    <div class="glow-circle gc-4"></div>
+    <div class="glow-circle gc-5"></div>
+
+    <!-- Kontainer bintang berkelip -->
+    <div id="stars-container" aria-hidden="true"></div>
+
+    <!-- ===== HALAMAN LOGIN ===== -->
+    <section id="login-screen" class="screen active" aria-label="Halaman Login">
+        <div class="login-container">
+            <div class="lock-icon" aria-hidden="true">🔒</div>
+            <h1 class="login-title">Only You Can Read This</h1>
+            <p class="login-subtitle">Masukkan kode rahasia untuk membuka dunia kecil ini</p>
+            <div class="input-group">
+                <input
+                    type="password"
+                    id="secret-code"
+                    placeholder="kode rahasia..."
+                    autocomplete="off"
+                    aria-label="Kode rahasia"
+                >
+            </div>
+            <button id="login-btn" class="login-btn" aria-label="Masuk">
+                <span class="btn-bg-glow" aria-hidden="true"></span>
+                <span class="btn-shine" aria-hidden="true"></span>
+                <span class="btn-text">Masuk</span>
+                <span class="btn-heart" aria-hidden="true">💖</span>
+            </button>
+            <p id="error-msg" class="error-msg" role="alert"></p>
+        </div>
+    </section>
+
+    <!-- ===== HALAMAN WELCOME ===== -->
+    <section id="welcome-screen" class="screen" aria-label="Halaman Selamat Datang">
+        <div class="welcome-container">
+            <h1 id="welcome-text" class="welcome-text" aria-live="polite"></h1>
+        </div>
+        <div id="welcome-hearts" class="welcome-hearts" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===== HALAMAN UTAMA ===== -->
+    <section id="main-screen" class="screen" aria-label="Halaman Utama">
+        <div id="hearts-container" aria-hidden="true"></div>
+        <div class="main-content">
+            <div class="love-card">
+                <div class="card-decor" aria-hidden="true"></div>
+                <header class="card-header">
+                    <span class="card-icon" aria-hidden="true">💌</span>
+                    <h2 class="card-title">Pesan Untuk Kamu</h2>
+                </header>
+                <div class="card-body">
+                    <p>Kalau kamu sampai di sini, berarti kamu sudah masuk ke dunia kecil yang aku buat khusus untuk kamu.</p>
+                    <p>Di sini tidak ada orang lain. Hanya kamu, dan semua perasaan yang selama ini aku pendam di dalam dada.</p>
+                    <p>Kamu tahu tidak? Setiap kali kamu senyum, dunia ini terasa sedikit lebih hidup. Setiap kali kamu bicara, aku selalu ingin mendengar lebih lama. Dan setiap kali kamu pergi, aku selalu menunggu kamu kembali.</p>
+                    <p class="card-highlight">Terima kasih sudah menjadi alasan aku tersenyum tanpa sebab. Aku sayang kamu, lebih dari yang bisa diungkapkan kata-kata apapun di dunia ini.</p>
+                    <p class="card-signature">— dari orang yang selalu memikirkan kamu <span aria-hidden="true">🤍</span></p>
+                </div>
+            </div>
+            <p class="click-hint">klik love-nya sayang <span aria-hidden="true">💕</span></p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

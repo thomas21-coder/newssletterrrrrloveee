@@ -1,0 +1,861 @@
+/* =============================================
+   RESET & VARIABEL DESAIN
+   ============================================= */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink-soft: #ff6b8a;
+    --pink-light: #ffb3c6;
+    --pink-glow: #ff4081;
+    --purple-pastel: #c084fc;
+    --purple-deep: #7c3aed;
+    --white-glow: rgba(255, 255, 255, 0.9);
+    --red-accent: #e91e63;
+    --text-primary: #fff0f5;
+    --text-secondary: rgba(255, 220, 235, 0.65);
+    --bg-dark: #0a0012;
+    --font-display: 'Dancing Script', cursive;
+    --font-body: 'Poppins', sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background: var(--bg-dark);
+}
+
+/* =============================================
+   LATAR BELAKANG GRADIENT BERGERAK
+   ============================================= */
+.bg-gradient {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        #0a0012 0%,
+        #1a0533 20%,
+        #200a30 40%,
+        #150520 60%,
+        #1a0533 80%,
+        #0a0012 100%
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+    z-index: 0;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    25% { background-position: 50% 0%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 100%; }
+}
+
+/* =============================================
+   LINGKARAN GLOW MELAYANG
+   ============================================= */
+.glow-circle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.45;
+    transition: opacity 2s ease;
+}
+
+body.dreamy-active .glow-circle {
+    opacity: 0.85;
+}
+
+.gc-1 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(255, 64, 129, 0.25), transparent 70%);
+    top: -100px;
+    left: -80px;
+    filter: blur(60px);
+    animation: floatGlow1 18s ease-in-out infinite;
+}
+
+.gc-2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(192, 132, 252, 0.2), transparent 70%);
+    top: 20%;
+    right: -60px;
+    filter: blur(70px);
+    animation: floatGlow2 22s ease-in-out infinite;
+}
+
+.gc-3 {
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(255, 179, 198, 0.2), transparent 70%);
+    bottom: -50px;
+    left: 30%;
+    filter: blur(55px);
+    animation: floatGlow3 16s ease-in-out infinite;
+}
+
+.gc-4 {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent 70%);
+    top: 40%;
+    left: 15%;
+    filter: blur(45px);
+    animation: floatGlow4 20s ease-in-out infinite;
+}
+
+.gc-5 {
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(233, 30, 99, 0.15), transparent 70%);
+    bottom: 10%;
+    right: 10%;
+    filter: blur(65px);
+    animation: floatGlow5 24s ease-in-out infinite;
+}
+
+@keyframes floatGlow1 {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(40px, 60px); }
+    66% { transform: translate(-20px, 30px); }
+}
+@keyframes floatGlow2 {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(-50px, 40px); }
+    66% { transform: translate(30px, -20px); }
+}
+@keyframes floatGlow3 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(60px, -40px); }
+}
+@keyframes floatGlow4 {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(30px, -30px); }
+    50% { transform: translate(-20px, 40px); }
+    75% { transform: translate(40px, 20px); }
+}
+@keyframes floatGlow5 {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(-40px, -50px); }
+    66% { transform: translate(20px, 30px); }
+}
+
+/* =============================================
+   BINTANG BERKELIP
+   ============================================= */
+#stars-container {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background: var(--white-glow);
+    border-radius: 50%;
+    animation: twinkle var(--duration, 3s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.08; transform: scale(0.7); }
+    50% { opacity: 0.75; transform: scale(1.3); }
+}
+
+/* =============================================
+   BASE SCREEN (TRANSISI ANTAR HALAMAN)
+   ============================================= */
+.screen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.screen.active {
+    display: flex;
+    animation: screenEnter 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.screen.screen-exit {
+    display: flex;
+    animation: screenExit 0.8s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+}
+
+@keyframes screenEnter {
+    from { opacity: 0; transform: scale(0.9); filter: blur(14px); }
+    to   { opacity: 1; transform: scale(1);   filter: blur(0px); }
+}
+
+@keyframes screenExit {
+    from { opacity: 1; transform: scale(1);    filter: blur(0px); }
+    to   { opacity: 0; transform: scale(1.08); filter: blur(16px); }
+}
+
+/* =============================================
+   HALAMAN LOGIN
+   ============================================= */
+.login-container {
+    text-align: center;
+    padding: 48px 36px;
+    max-width: 440px;
+    width: 90%;
+}
+
+.lock-icon {
+    font-size: 52px;
+    margin-bottom: 20px;
+    animation: lockFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 14px rgba(255, 64, 129, 0.5));
+    display: inline-block;
+}
+
+@keyframes lockFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.login-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 6vw, 44px);
+    font-weight: 700;
+    color: var(--pink-light);
+    text-shadow: 0 0 35px rgba(255, 107, 138, 0.3);
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.login-subtitle {
+    font-size: clamp(12px, 2.5vw, 15px);
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 32px;
+    line-height: 1.7;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 22px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 179, 198, 0.1);
+    border-radius: 16px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 300;
+    outline: none;
+    transition: all 0.4s ease;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 220, 235, 0.22);
+    letter-spacing: 0;
+    font-weight: 300;
+}
+
+.input-group input:focus {
+    border-color: rgba(255, 107, 138, 0.35);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow:
+        0 0 30px rgba(255, 64, 129, 0.1),
+        0 0 60px rgba(255, 64, 129, 0.05),
+        inset 0 0 20px rgba(255, 64, 129, 0.03);
+}
+
+/* =============================================
+   TOMBOL MASUK — REDESIGN TOTAL
+   ============================================= */
+.login-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 320px;
+    padding: 16px 36px;
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    overflow: hidden;
+    isolation: isolate;
+    /* Background transparan — warna ada di .btn-bg-glow */
+    background: transparent;
+    color: white;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.4s ease;
+    /* Shadow dasar */
+    box-shadow:
+        0 4px 20px rgba(255, 64, 129, 0.25),
+        0 0 40px rgba(255, 64, 129, 0.1);
+    /* Animasi idle: glow bernapas */
+    animation: btnBreathe 3s ease-in-out infinite;
+}
+
+/* Layer glow di belakang tombol */
+.btn-bg-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -2;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 107, 138, 0.85) 0%,
+        rgba(233, 30, 99, 0.75) 40%,
+        rgba(192, 132, 252, 0.65) 100%
+    );
+    transition: opacity 0.4s ease;
+}
+
+/* Border glow ring */
+.login-btn::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    z-index: -1;
+    padding: 1px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 179, 198, 0.5),
+        rgba(255, 64, 129, 0.2),
+        rgba(192, 132, 252, 0.4),
+        rgba(255, 179, 198, 0.5)
+    );
+    background-size: 300% 300%;
+    animation: borderGlowMove 4s ease infinite;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0.7;
+    transition: opacity 0.4s ease;
+}
+
+@keyframes borderGlowMove {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Shimmer / shine effect */
+.btn-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        105deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.22) 45%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(255, 255, 255, 0.22) 55%,
+        transparent 70%
+    );
+    background-size: 250% 100%;
+    transform: translateX(-120%);
+    pointer-events: none;
+    transition: none;
+}
+
+/* Teks dan icon di atas shine */
+.btn-text {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-heart {
+    position: relative;
+    z-index: 2;
+    font-size: 17px;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.3));
+    transition: transform 0.3s ease;
+}
+
+/* Animasi idle: glow bernapas pelan */
+@keyframes btnBreathe {
+    0%, 100% {
+        box-shadow:
+            0 4px 20px rgba(255, 64, 129, 0.25),
+            0 0 40px rgba(255, 64, 129, 0.1);
+    }
+    50% {
+        box-shadow:
+            0 4px 30px rgba(255, 64, 129, 0.4),
+            0 0 60px rgba(255, 64, 129, 0.2),
+            0 0 90px rgba(192, 132, 252, 0.08);
+    }
+}
+
+/* ===== HOVER ===== */
+.login-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow:
+        0 8px 32px rgba(255, 64, 129, 0.5),
+        0 0 60px rgba(255, 64, 129, 0.25),
+        0 0 100px rgba(192, 132, 252, 0.12);
+    animation: none; /* Hentikan breathe, ganti dengan glow kuat */
+}
+
+.login-btn:hover::before {
+    opacity: 1;
+}
+
+.login-btn:hover .btn-shine {
+    animation: shineSwipe 1.2s ease forwards;
+}
+
+.login-btn:hover .btn-heart {
+    animation: heartPop 0.5s ease;
+}
+
+@keyframes shineSwipe {
+    0%   { transform: translateX(-120%); }
+    100% { transform: translateX(120%); }
+}
+
+@keyframes heartPop {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.35) rotate(-8deg); }
+    60%  { transform: scale(0.9) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* ===== ACTIVE (KLIK) ===== */
+.login-btn:active {
+    transform: translateY(1px) scale(0.97);
+    box-shadow:
+        0 2px 12px rgba(255, 64, 129, 0.3),
+        0 0 30px rgba(255, 64, 129, 0.15);
+    animation: none;
+    transition-duration: 0.1s;
+}
+
+/* ===== FOCUS (AKSESIBILITAS KEYBOARD) ===== */
+.login-btn:focus-visible {
+    outline: 2px solid var(--pink-light);
+    outline-offset: 4px;
+}
+
+/* Pesan error & efek shake */
+.error-msg {
+    font-size: 13px;
+    color: var(--pink-soft);
+    min-height: 24px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+.error-msg.visible {
+    opacity: 1;
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out !important;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 50%, 90% { transform: translateX(-7px); }
+    30%, 70% { transform: translateX(7px); }
+}
+
+/* =============================================
+   HALAMAN WELCOME (REVEAL)
+   ============================================= */
+.welcome-container {
+    text-align: center;
+    padding: 20px;
+    z-index: 5;
+}
+
+.welcome-text {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 7vw, 58px);
+    font-weight: 700;
+    color: var(--text-primary);
+    text-shadow:
+        0 0 20px rgba(255, 107, 138, 0.45),
+        0 0 50px rgba(255, 107, 138, 0.2),
+        0 0 100px rgba(192, 132, 252, 0.15);
+    line-height: 1.4;
+}
+
+.cursor-blink {
+    display: inline-block;
+    animation: blinkCursor 0.75s step-end infinite;
+    color: var(--pink-soft);
+    font-weight: 300;
+    margin-left: 2px;
+}
+
+@keyframes blinkCursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.welcome-hearts {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.welcome-heart {
+    position: absolute;
+    bottom: -60px;
+    animation: welcomeFloat var(--dur, 5s) ease-out forwards;
+    filter: drop-shadow(0 0 10px rgba(255, 64, 129, 0.45));
+}
+
+@keyframes welcomeFloat {
+    0% {
+        transform: translateY(0) scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    12% {
+        transform: translateY(-12vh) scale(1) rotate(8deg);
+        opacity: 0.9;
+    }
+    80% { opacity: 0.5; }
+    100% {
+        transform: translateY(-115vh) scale(0.5) rotate(var(--rot, 25deg));
+        opacity: 0;
+    }
+}
+
+/* =============================================
+   HALAMAN UTAMA
+   ============================================= */
+#main-screen {
+    overflow: hidden;
+}
+
+#hearts-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.main-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 20px;
+    max-height: 100vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+}
+
+.main-content::-webkit-scrollbar { width: 4px; }
+.main-content::-webkit-scrollbar-track { background: transparent; }
+.main-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 107, 138, 0.25);
+    border-radius: 2px;
+}
+
+/* =============================================
+   FLOATING HEARTS
+   ============================================= */
+.floating-heart {
+    position: absolute;
+    bottom: -60px;
+    cursor: pointer;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    animation: floatUp var(--dur, 9s) ease-out forwards;
+    filter: drop-shadow(0 0 5px rgba(255, 64, 129, 0.25));
+    transition: filter 0.25s ease;
+}
+
+.floating-heart:hover {
+    filter: drop-shadow(0 0 18px rgba(255, 64, 129, 0.75));
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0);
+        opacity: 0;
+    }
+    8% {
+        opacity: var(--heart-opacity, 0.55);
+        transform: translateY(-7vh) translateX(calc(var(--drift, 0px) * 0.05)) rotate(5deg) scale(1);
+    }
+    50% {
+        transform: translateY(-50vh) translateX(calc(var(--drift, 0px) * 0.5)) rotate(12deg) scale(0.92);
+    }
+    88% { opacity: calc(var(--heart-opacity, 0.55) * 0.3); }
+    100% {
+        transform: translateY(-112vh) translateX(var(--drift, 0px)) rotate(var(--rot-end, 20deg)) scale(0.35);
+        opacity: 0;
+    }
+}
+
+/* =============================================
+   PARTIKEL LEDAKAN HEART
+   ============================================= */
+.heart-particle {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    filter: drop-shadow(0 0 5px rgba(255, 64, 129, 0.6));
+}
+
+.sparkle-ring {
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 107, 138, 0.55);
+    transform: scale(0);
+    transition: all 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    pointer-events: none;
+    box-shadow:
+        0 0 18px rgba(255, 107, 138, 0.25),
+        inset 0 0 10px rgba(255, 107, 138, 0.1);
+}
+
+/* =============================================
+   LOVE CARD (GLASSMORPHISM)
+   ============================================= */
+.love-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(255, 179, 198, 0.1);
+    border-radius: 28px;
+    padding: 40px 36px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow:
+        0 0 45px rgba(255, 64, 129, 0.05),
+        0 0 90px rgba(192, 132, 252, 0.03),
+        0 14px 44px rgba(0, 0, 0, 0.45);
+    animation: cardFloat 6s ease-in-out infinite;
+    overflow: hidden;
+}
+
+.card-decor {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255, 107, 138, 0.05) 60deg,
+        transparent 120deg,
+        rgba(192, 132, 252, 0.05) 180deg,
+        transparent 240deg,
+        rgba(255, 179, 198, 0.05) 300deg,
+        transparent 360deg
+    );
+    animation: decorSpin 25s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes decorSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+        box-shadow:
+            0 0 45px rgba(255, 64, 129, 0.05),
+            0 0 90px rgba(192, 132, 252, 0.03),
+            0 14px 44px rgba(0, 0, 0, 0.45);
+    }
+    50% {
+        transform: translateY(-8px);
+        box-shadow:
+            0 0 65px rgba(255, 64, 129, 0.1),
+            0 0 110px rgba(192, 132, 252, 0.07),
+            0 18px 54px rgba(0, 0, 0, 0.45);
+    }
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+}
+
+.card-icon {
+    font-size: 38px;
+    display: block;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 10px rgba(255, 64, 129, 0.45));
+    animation: iconBounce 3s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-4px) rotate(-5deg); }
+    75% { transform: translateY(-4px) rotate(5deg); }
+}
+
+.card-title {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 700;
+    color: var(--pink-light);
+    text-shadow: 0 0 25px rgba(255, 107, 138, 0.2);
+}
+
+.card-body {
+    position: relative;
+    z-index: 1;
+}
+
+.card-body p {
+    font-size: clamp(12.5px, 2.5vw, 15px);
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.card-body p:last-child { margin-bottom: 0; }
+
+.card-highlight {
+    color: var(--pink-light) !important;
+    font-weight: 400 !important;
+    text-shadow: 0 0 18px rgba(255, 107, 138, 0.12);
+    border-left: 2px solid rgba(255, 107, 138, 0.25);
+    padding-left: 16px;
+}
+
+.card-signature {
+    text-align: right;
+    font-family: var(--font-display) !important;
+    font-size: clamp(14px, 3vw, 17px) !important;
+    color: rgba(255, 179, 198, 0.4) !important;
+    margin-top: 24px !important;
+    font-style: italic;
+}
+
+.click-hint {
+    font-size: 13px;
+    color: rgba(255, 179, 198, 0.35);
+    font-weight: 300;
+    animation: hintPulse 3s ease-in-out infinite;
+    letter-spacing: 0.5px;
+}
+
+@keyframes hintPulse {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 0.75; }
+}
+
+/* =============================================
+   RESPONSIVE DESIGN
+   ============================================= */
+@media (max-width: 768px) {
+    .login-container {
+        padding: 36px 24px;
+    }
+
+    .love-card {
+        padding: 28px 22px;
+        border-radius: 22px;
+    }
+
+    .gc-1 { width: 260px; height: 260px; }
+    .gc-2 { width: 220px; height: 220px; }
+    .gc-3 { width: 190px; height: 190px; }
+    .gc-4 { width: 150px; height: 150px; }
+    .gc-5 { width: 200px; height: 200px; }
+}
+
+@media (max-width: 480px) {
+    .lock-icon { font-size: 40px; }
+
+    .login-container { padding: 28px 18px; }
+
+    .login-btn {
+        padding: 15px 28px;
+        font-size: 14px;
+        max-width: 100%;
+    }
+
+    .love-card {
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    .card-body p { line-height: 1.7; }
+    .card-header { margin-bottom: 22px; }
+    .card-icon { font-size: 32px; }
+
+    .gc-1 { width: 200px; height: 200px; }
+    .gc-2 { width: 170px; height: 170px; }
+    .gc-3 { width: 150px; height: 150px; }
+    .gc-4 { width: 120px; height: 120px; }
+    .gc-5 { width: 160px; height: 160px; }
+
+    .click-hint { font-size: 12px; }
+}
+
+/* =============================================
+   AKSESIBILITAS: REDUCED MOTION
+   ============================================= */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
